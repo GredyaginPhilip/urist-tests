@@ -1,0 +1,22 @@
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Кеш Python
+__pycache__/
+*.pyc
+
+# Отчёты и артефакты тестов
+.pytest_cache/
+test-results/
+playwright-report/
+report.html
+
+# IDE
+.vscode/
+.idea/
+
+# ОС
+.DS_Store
+Thumbs.db
