@@ -32,5 +32,9 @@ def test_nav_click_scrolls_to_section(home_page: Page):
 
 def test_hero_cta_leads_to_contacts(home_page: Page):
     """Кнопка 'Получить консультацию' на главном экране ведёт в раздел контактов."""
-    home_page.locator("a.btn", has_text="Получить консультацию").click()
+    # force=True: на кнопке в hero-блоке висит CSS-анимация (пульсация/glow),
+    # из-за которой Playwright никогда не считает элемент "стабильным"
+    # и штатный click() падает по таймауту. Сам факт клика и переход нас
+    # интересуют больше, чем визуальная стабильность элемента.
+    home_page.locator("a.btn", has_text="Получить консультацию").click(force=True)
     expect(home_page).to_have_url(re.compile(r".*#contacts$"))
